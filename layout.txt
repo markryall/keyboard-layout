@@ -26,10 +26,10 @@ color violet     = 208 156 143   # Dull Violet #82378F
 
 layer main
   tab>numbers q   w     l     r      f             y        u      i     o     p  bspc
-  esc         a   s+ctl d+alt t+gui  g             h        j+gui  k+alt e+ctl ;  '
+  esc         a   s+ctl d+opt t+cmd  g             h        j+cmd  k+opt e+ctl ;  '
   shift       z   x     c     v      b             n        m      ,     .     /  enter
-  @mirror     ctl alt   gui   @lower _             _        @upper left  down  up right
-                              spc    gui>numbers   bspc>vim enter
+  @mirror     ctl opt   cmd   @lower _             _        @upper left  down  up right
+                              spc    cmd>numbers   bspc>vim enter
 
 layer lower
   ~ ! @ # $ %   ^ &    * (    )    _
