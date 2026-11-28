@@ -9,6 +9,13 @@ setting FLOW_TAP_TERM 150
 # Held past the tapping term and let go with no other key: still the letter.
 setting RETRO_TAPPING
 
+# Home row shortcuts: hold the mod on one hand, tap the key with the other.
+#   Cmd+C V X Z S   hold j (right cmd), tap c v x z s
+#   Cmd+L Cmd+O     hold t (left cmd),  tap l o
+#   Ctrl+A          hold e (right ctl), tap a   (emacs: start of line)
+#   Ctrl+E          hold s (left ctl),  tap e   (emacs: end of line)
+#   Opt+B Opt+F     hold k (right opt), tap b f (back and forward a word)
+
 # Colours: a short name for the lights grids, then QMK HSV (hue, saturation,
 # value, each 0-255) or a #hex. The comment is the name ZSA's Oryx gives it.
 color cadmium    =  41 255 255   # Cadmium Yellow #FFF500
