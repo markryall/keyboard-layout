@@ -36,7 +36,7 @@ layer main
   esc         a   s+ctl d+opt t+cmd  g             h        j+cmd  k+opt e+ctl ;  '
   shift       z   x     c     v      b             n        m      ,     .     /  enter
   @mirror     ctl opt   cmd   @lower _             _        @upper left  down  up right
-                              spc    cmd>numbers   bspc>vim enter
+                              spc    tab>numbers   bspc>vim enter
 
 layer lower
   ~ ! @ # $ %   ^ &    * (    )    _
