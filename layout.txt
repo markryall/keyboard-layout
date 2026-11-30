@@ -15,6 +15,7 @@ setting RETRO_TAPPING
 #   Ctrl+A          hold e (right ctl), tap a   (emacs: start of line)
 #   Ctrl+E          hold s (left ctl),  tap e   (emacs: end of line)
 #   Opt+B Opt+F     hold k (right opt), tap b f (back and forward a word)
+#   Capitals        hold a or ; (shift), tap a letter on the other hand
 
 # Colours: a short name for the lights grids, then QMK HSV (hue, saturation,
 # value, each 0-255) or a #hex. The comment is the name ZSA's Oryx gives it.
@@ -32,11 +33,11 @@ color tangerine  =  24 231 213   # Tangerine Haze #D58314
 color violet     = 208 156 143   # Dull Violet #82378F
 
 layer main
-  tab>numbers q   w     l     r      f             y        u      i     o     p  bspc
-  esc         a   s+ctl d+opt t+cmd  g             h        j+cmd  k+opt e+ctl ;  '
-  shift       z   x     c     v      b             n        m      ,     .     /  enter
-  @mirror     ctl opt   cmd   @lower _             _        @upper left  down  up right
-                              spc    tab>numbers   bspc>vim enter
+  tab>numbers q       w     l     r      f             y          u      i     o     p       bspc
+  esc         a+shift s+ctl d+opt t+cmd  g             h          j+cmd  k+opt e+ctl ;+shift '
+  shift       z       x     c     v      b             n          m      ,     .     /       enter
+  @mirror     ctl     opt   cmd   @lower _             _          @upper left  down  up      right
+                                  spc    tab>numbers   bspc>vim   enter
 
 layer lower
   ~ ! @ # $ %   ^ &    * (    )    _
