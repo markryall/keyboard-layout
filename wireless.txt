@@ -24,17 +24,18 @@ setting NAVIGATOR_TRACKBALL_CPI 90
 setting NAVIGATOR_SCROLL_DIVIDER 25
 
 color sparkle = 152 255 255   # Blue Sparkle #0075FF
+color red     =   0 255 255   # Red #FF0000
 
 # The numbers layer again, with the Bluetooth menu on the left (pairing and
-# switching hosts).
+# switching hosts) and ship mode, which powers the board off, above it.
 layer numbers
-  _ H-c _ _ _ _         A-C-spc _ _ 7 8 9
+  _ H-c _ _ _ ship      A-C-spc _ _ 7 8 9
   _ _   _ _ _ bt_menu   rgb_tog _ _ 4 5 6
   _ _   _ _ _ _         rgb_mod _ _ 1 2 3
   _ _   _ _ _ _         _       _ _ 0 . /
             _ _         _       _
 lights
-  . seaweed . . . .         seaweed . . mitchell mitchell mitchell
+  . seaweed . . . red       seaweed . . mitchell mitchell mitchell
   . .       . . . sparkle   cadmium . . mitchell mitchell mitchell
   . .       . . . .         cadmium . . mitchell mitchell mitchell
   . .       . . . .         .       . . mitchell mitchell mitchell
