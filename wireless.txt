@@ -7,20 +7,19 @@ include layout.txt
 keyboard wireless_voyager
 setting SERIAL_NUMBER "q6ENV/DzvR7K"
 
-# Moving either Navigator turns on its own layer, with the mouse buttons
-# under the other hand; it goes off 650ms after the last movement or key on
-# it. The trackball is on the right, so its buttons are on the left, and the
-# trackpad's are on the right.
+# Moving the trackball turns on the trackball layer, with the mouse buttons
+# under the left hand; it goes off 650ms after the last movement or key on
+# it. The trackpad never does: on the Mac an app reads it through the
+# Accessibility API and does its clicks and gestures, so the firmware only
+# passes its touches on.
 module navigator_trackball
 module navigator_trackpad
 module automouse
 setting AUTOMOUSE_LAYER trackball
-setting AUTOMOUSE_LAYER_TRACKBALL trackball
-setting AUTOMOUSE_LAYER_TRACKPAD trackpad
+setting AUTOMOUSE_ENABLED_TRACKPAD false
 setting AUTOMOUSE_THRESHOLD 10
 setting AUTOMOUSE_SCROLL_THRESHOLD AUTOMOUSE_THRESHOLD / NAVIGATOR_SCROLL_DIVIDER
 setting AUTOMOUSE_ONESHOT_TRACKBALL false
-setting AUTOMOUSE_ONESHOT_TRACKPAD false
 setting NAVIGATOR_TRACKBALL_CPI 90
 setting NAVIGATOR_SCROLL_DIVIDER 25
 
@@ -55,16 +54,3 @@ lights
   . . . .     .     .       . . . . . .
   . . . .     .     .       . . . . . .
               .     .       . .
-
-layer trackpad
-  _ _ _ _ _ _   toggle_scroll btn3 _    _ _ _
-  _ _ _ _ _ _   drag_scroll   btn1 btn2 _ _ _
-  _ _ _ _ _ _   _             _    _    _ _ _
-  _ _ _ _ _ _   _             _    _    _ _ _
-          _ _   _             _
-lights
-  . . . . . .   queen queen .     . . .
-  . . . . . .   queen queen queen . . .
-  . . . . . .   .     .     .     . . .
-  . . . . . .   .     .     .     . . .
-          . .   .     .

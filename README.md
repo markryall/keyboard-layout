@@ -2,7 +2,7 @@
 
 My ZSA Voyager layout, one `layout.txt` drawn in the keyboard's shape, and
 `wireless.txt` for the wireless Voyager with a Navigator trackpad and
-trackball: it includes `layout.txt` and adds a layer for each Navigator and
+trackball: it includes `layout.txt` and adds a layer for the trackball and
 the Bluetooth menu, so the two boards never drift apart.
 [voyager-keymap](https://github.com/markryall/voyager-keymap) builds it into
 QMK firmware and documents the format.
