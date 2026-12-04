@@ -1,0 +1,70 @@
+# My wireless Voyager, with a Navigator trackpad (left) and trackball (right):
+# layout.txt, plus what the wireless board and the Navigators need. Built by
+# https://github.com/markryall/voyager-keymap: `make wireless`.
+
+include layout.txt
+
+keyboard wireless_voyager
+setting SERIAL_NUMBER "q6ENV/DzvR7K"
+
+# Moving either Navigator turns on its own layer, with the mouse buttons
+# under the other hand; it goes off 650ms after the last movement or key on
+# it. The trackball is on the right, so its buttons are on the left, and the
+# trackpad's are on the right.
+module navigator_trackball
+module navigator_trackpad
+module automouse
+setting AUTOMOUSE_LAYER trackball
+setting AUTOMOUSE_LAYER_TRACKBALL trackball
+setting AUTOMOUSE_LAYER_TRACKPAD trackpad
+setting AUTOMOUSE_THRESHOLD 10
+setting AUTOMOUSE_SCROLL_THRESHOLD AUTOMOUSE_THRESHOLD / NAVIGATOR_SCROLL_DIVIDER
+setting AUTOMOUSE_ONESHOT_TRACKBALL false
+setting AUTOMOUSE_ONESHOT_TRACKPAD false
+setting NAVIGATOR_TRACKBALL_CPI 90
+setting NAVIGATOR_SCROLL_DIVIDER 25
+
+color sparkle = 152 255 255   # Blue Sparkle #0075FF
+
+# The numbers layer again, with the Bluetooth menu on the left (pairing and
+# switching hosts).
+layer numbers
+  _ H-c _ _ _ _         A-C-spc _ _ 7 8 9
+  _ _   _ _ _ bt_menu   rgb_tog _ _ 4 5 6
+  _ _   _ _ _ _         rgb_mod _ _ 1 2 3
+  _ _   _ _ _ _         _       _ _ 0 . /
+            _ _         _       _
+lights
+  . seaweed . . . .         seaweed . . mitchell mitchell mitchell
+  . .       . . . sparkle   cadmium . . mitchell mitchell mitchell
+  . .       . . . .         cadmium . . mitchell mitchell mitchell
+  . .       . . . .         .       . . mitchell mitchell mitchell
+                . .         .       .
+
+# Index finger on the home row clicks, middle finger right-clicks, the inner
+# column scrolls: hold for the ball to scroll, or tap the key above to toggle.
+layer trackball
+  _ _ _ _    btn3 toggle_scroll   _ _ _ _ _ _
+  _ _ _ btn2 btn1 drag_scroll     _ _ _ _ _ _
+  _ _ _ _    _    _               _ _ _ _ _ _
+  _ _ _ _    _    _               _ _ _ _ _ _
+             _    _               _ _
+lights
+  . . . .     queen queen   . . . . . .
+  . . . queen queen queen   . . . . . .
+  . . . .     .     .       . . . . . .
+  . . . .     .     .       . . . . . .
+              .     .       . .
+
+layer trackpad
+  _ _ _ _ _ _   toggle_scroll btn3 _    _ _ _
+  _ _ _ _ _ _   drag_scroll   btn1 btn2 _ _ _
+  _ _ _ _ _ _   _             _    _    _ _ _
+  _ _ _ _ _ _   _             _    _    _ _ _
+          _ _   _             _
+lights
+  . . . . . .   queen queen .     . . .
+  . . . . . .   queen queen queen . . .
+  . . . . . .   .     .     .     . . .
+  . . . . . .   .     .     .     . . .
+          . .   .     .

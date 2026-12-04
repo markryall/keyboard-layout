@@ -1,6 +1,9 @@
 # keyboard-layout
 
-My ZSA Voyager layout, one `layout.txt` drawn in the keyboard's shape.
+My ZSA Voyager layout, one `layout.txt` drawn in the keyboard's shape, and
+`wireless.txt` for the wireless Voyager with a Navigator trackpad and
+trackball: it includes `layout.txt` and adds a layer for each Navigator and
+the Bluetooth menu, so the two boards never drift apart.
 [voyager-keymap](https://github.com/markryall/voyager-keymap) builds it into
 QMK firmware and documents the format.
 
@@ -15,6 +18,8 @@ series: what my board looked like at each step.
 With voyager-keymap checked out beside this repo:
 
 ```sh
-make         # build the firmware
-make flash   # build and flash it with zapp
+make                  # build the wired firmware
+make flash            # build and flash it with zapp
+make wireless         # build the wireless firmware
+make flash-wireless   # build and flash it
 ```
