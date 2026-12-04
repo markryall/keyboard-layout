@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark's Voyager Layout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference card, kept by the desk
+   IDEA the Voyager itself seen from above, lit per layer the way its LEDs are
+   PICTURE both halves drawn to scale with column stagger and thumb keys; tap legend on top, hold underneath
+   COLOUR graphite case, warm paper ground; each layer's own LED colour as the accent
+   TYPE Inter Tight for legends and titles, Inter for text
+   LAYOUT title + layer switcher, board full width under it; how-to-reach and holds below in columns; phone stacks the halves */
+:root{color-scheme:light dark;--bg:light-dark(#efede8,#121315);--ink:light-dark(#17181a,#ecebe8);--mute:light-dark(#5d5f63,#9a9ca1);--line:light-dark(#d6d3cc,#2a2c30);--panel:light-dark(#fffdf9,#1a1c1f);--case:#1c1e21;--cap:#2b2e33;--capedge:#3a3e44;--legend:#f2f1ee;--acc:#0075ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,4.4vw,48px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:700 22px/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0 0 12px}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.sub{color:var(--mute);margin:8px 0 0;max-width:60ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:600 15px "Inter Tight",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stage{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--acc) 16%,#24272b),#141518 70%);border-radius:22px;padding:clamp(14px,2.5vw,32px);transition:background .4s}
+.fig{position:relative;height:var(--h,420px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.now{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;color:#e9e8e4;margin:0 4px 14px}
+.now b{font:700 24px/1.1 "Inter Tight",sans-serif;color:#fff}
+.now span{color:#b9bbc0}
+svg text{font-family:"Inter Tight",sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card p{margin:0 0 10px}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px}
+dt{font:600 15px "Inter Tight",sans-serif;white-space:nowrap}
+dd{margin:0;color:var(--mute)}
+kbd{font:600 14px "Inter Tight",sans-serif;background:var(--cap);color:var(--legend);border-radius:6px;padding:1px 7px;white-space:nowrap;border-bottom:2px solid #000}
+.reach{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.reach li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;align-items:start}
+.reach li i{width:14px;height:14px;border-radius:4px;margin-top:5px;background:var(--c)}
+.reach button{all:unset;cursor:pointer;font:700 16px "Inter Tight",sans-serif}
+.reach button:focus-visible{outline:2px solid var(--acc)}
+.foot{color:var(--mute);font-size:14px;margin-top:18px}
+@media(max-width:600px){.stage{border-radius:16px}}
+</style></head><body>
+<header class="band" style="padding-bottom:0"><div class="wrap top">
+<div><h1>Very Normal on the Voyager</h1><p class="sub">Tap legend on top, hold underneath. A dimmed legend falls through from the main layer.</p></div>
+<div class="tabs" id="tabs" role="toolbar" aria-label="Layers"></div>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<section class="stage" id="stage"><div class="now" id="now"></div><div class="fig" id="fig"><svg id="board" role="img" aria-label="Keyboard layer"></svg></div></section>
+<div class="grid" style="margin-top:22px">
+<section class="card"><h2>Getting to each layer</h2><ul class="reach" id="reach"></ul></section>
+<section class="card"><h2>Home row shortcuts</h2>
+<p>Hold the mod on one hand, tap the key with the other.</p>
+<dl>
+<dt>⌘C V X Z S</dt><dd>hold <kbd>J</kbd>, tap c v x z s</dd>
+<dt>⌘L ⌘O</dt><dd>hold <kbd>T</kbd>, tap l o</dd>
+<dt>⌃A</dt><dd>hold <kbd>E</kbd>, tap a (start of line)</dd>
+<dt>⌃E</dt><dd>hold <kbd>S</kbd>, tap e (end of line)</dd>
+<dt>⌥B ⌥F</dt><dd>hold <kbd>K</kbd>, tap b f (word back, forward)</dd>
+<dt>Capitals</dt><dd>hold <kbd>A</kbd> or <kbd>;</kbd>, or the left thumb's <kbd>⇧</kbd></dd>
+<dt>Shouting</dt><dd>tap <kbd>Caps word</kbd> for one word in capitals</dd>
+</dl></section>
+<section class="card"><h2>How holds behave</h2>
+<dl>
+<dt>Chordal hold</dt><dd>A home row key only becomes a mod with a key on the other hand. Rolling t then a types “ta”.</dd>
+<dt>Flow tap 150ms</dt><dd>Mid-word, within 150ms of the last key, home row keys are always letters.</dd>
+<dt>Retro tapping</dt><dd>Hold past the tapping term, let go with nothing else pressed, and it’s still the letter. A trackpad click isn’t a key: use the bottom row <kbd>⌘</kbd> for ⌘-click.</dd>
+</dl></section>
+</div>
+<p class="foot">From layout.txt and wireless.txt in keyboard-layout, __DATE__. Numbers shows the wireless board’s version, with Bluetooth and power off.</p>
+</div></main>
+<script>
+const DATA = __DATA__;
+{
+const D = DATA;
+const ACC = {main:'#2f86ff',lower:'#b04be0',upper:'#2e9fcc',numbers:'#0fd17a',mirror:'#d63cbc',vim:'#e08a2a',trackball:'#e0da31'};
+const INFO = {
+  main:['Main','the letters, with mods on the home row'],
+  lower:['Lower','hold the key under V: shifted symbols, volume'],
+  upper:['Upper','hold the key under M: digits, - = [ ] \\'],
+  numbers:['Numbers','hold Tab (top left or left inner thumb): numpad, Bluetooth, power off'],
+  mirror:['Mirror','hold the bottom-left corner: the right hand’s letters, mirrored onto the left'],
+  vim:['Vim','hold ⌫ (right outer thumb): motions, selection, scrolling'],
+  trackball:['Trackball','comes on when the ball moves, off 650ms after: clicks and scrolling under the left hand']
+};
+const MODS = {shift:'⇧',ctl:'⌃',opt:'⌥',cmd:'⌘',alt:'⌥',gui:'⌘',rshift:'⇧',rctl:'⌃'};
+const NAMES = {spc:'Space',bspc:'⌫',enter:'Return',tab:'Tab',esc:'Esc',del:'Del',shift:'⇧',ctl:'⌃',opt:'⌥',cmd:'⌘',
+  caps_word:'Caps word',left:'←',right:'→',up:'↑',down:'↓',vold:'Vol −',volu:'Vol +',mute:'Mute',prev:'Prev',next:'Next',play:'Play',stop:'Stop',
+  pgup:'PgUp',pgdn:'PgDn',home:'Home',end:'End',rgb_tog:'Lights',rgb_mod:'Light mode',bt_menu:'Bluetooth',ship:'Power off',unds:'_',
+  btn1:'Click',btn2:'Right click',btn3:'Middle',toggle_scroll:'Scroll on/off',drag_scroll:'Hold: scroll',lock:'Lock layer'};
+const PRE = {C:'⌃',S:'⇧',A:'⌥',G:'⌘',H:'Hyper '};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap = s => s[0].toUpperCase() + s.slice(1);
+function tap(t){
+  if (NAMES[t]) return NAMES[t];
+  let m = t.match(/^"(.*)"$/); if (m) return m[1];
+  m = t.match(/^((?:[CSAGH]-)+)(.+)$/);
+  if (m) return m[1].split('-').filter(Boolean).map(p => PRE[p]).join('') + tap(m[2]).replace(/^([a-z])$/, x => x.toUpperCase());
+  return t.length === 1 ? t.toUpperCase() : t;
+}
+function label(t){
+  if (t === '_') return null;
+  if (t[0] === '@' && t.length > 1) return {t:INFO[t.slice(1)]?.[0] || cap(t.slice(1)), h:'hold', to:t.slice(1)};
+  let m = t.match(/^(.+)>(\w+)$/); if (m) return {t:tap(m[1]), h:INFO[m[2]]?.[0] || m[2], to:m[2]};
+  m = t.match(/^(.+)\+(\w+)$/); if (m && MODS[m[2]]) return {t:tap(m[1]), h:MODS[m[2]]};
+  return {t:tap(t)};
+}
+function mix(a, b, k){
+  const p = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return '#' + x.map((v, i) => Math.round(v * (1 - k) + y[i] * k).toString(16).padStart(2, '0')).join('');
+}
+// Geometry in key units: columns staggered like the Voyager's, thumbs angled.
+const STAG = [.5,.5,.22,0,.22,.36];
+const HW = 7.15, HH = 6.6;
+function slots(){
+  const out = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) out.push({x:c, y:r + STAG[c], r:0, row:r, i:c});
+  out.push({x:4.95, y:4.75, r:14, row:4, i:0}, {x:6.1, y:5.05, r:26, row:4, i:1});
+  return out;
+}
+// The right half is the left one mirrored: outer column outermost, inner thumb innermost.
+const mirror = set => set.map(s => ({x:HW - 1 - s.x, y:s.y, r:-s.r, row:s.row, i:s.row < 4 ? 11 - s.i : 3 - s.i}));
+const L = slots(), R = mirror(L);
+const svg = document.getElementById('board'), fig = document.getElementById('fig'), stage = document.getElementById('stage');
+let cur = 'main';
+function keyAt(layer, s){ const rows = D.layers[layer].keys; return rows[s.row]?.[s.i]; }
+function lightAt(layer, s){ const li = D.layers[layer].lights; const n = li?.[s.row]?.[s.i]; return n && n !== '.' ? D.colors[n] : null; }
+function draw(){
+  const W = fig.clientWidth; if (!W) return;
+  const narrow = W < 560;
+  const u = narrow ? Math.min(W / (HW + .6), 70) : Math.min(W / (2 * HW + 1.9), 80);
+  const H = narrow ? (2 * HH + .6) * u : HH * u;
+  fig.style.setProperty('--h', H + 'px');
+  const halves = narrow ? [[L, (W - (HW + .45) * u) / 2 + .22 * u, 0], [R, (W - (HW + .45) * u) / 2 + .22 * u, (HH + .6) * u]]
+                        : [[L, (W - (2 * HW + 1.85) * u) / 2 + .22 * u, 0], [R, (W - (2 * HW + 1.85) * u) / 2 + (HW + 1.62) * u, 0]];
+  const acc = ACC[cur];
+  let out = '<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#383c42"/><stop offset="1" stop-color="#25282c"/></linearGradient></defs>';
+  for (const [set, ox, oy] of halves) {
+    out += `<rect x="${ox - .22 * u}" y="${oy - .12 * u}" width="${(HW + .45) * u}" height="${(HH - .1) * u}" rx="${.45 * u}" fill="#16171a" stroke="#2c2f34"/>`;
+    for (const s of set) {
+      const tok = keyAt(cur, s); if (tok === undefined) continue;
+      let lb = label(tok), fall = false;
+      if (!lb && cur !== 'main') { lb = label(keyAt('main', s)); fall = true; }
+      const lit = lightAt(cur, s);
+      const k = .9 * u, x = ox + s.x * u, y = oy + s.y * u;
+      const cx = x + u / 2, cy = y + u / 2;
+      const fill = lit ? mix('#2b2e33', lit, .42) : 'url(#cg)';
+      const ring = lb?.to && !fall ? ACC[lb.to] : lit || '#41454c';
+      out += `<g transform="rotate(${s.r} ${cx} ${cy})"${fall ? ' opacity=".32"' : ''}>`;
+      out += `<rect x="${cx - k / 2}" y="${cy - k / 2 + .05 * u}" width="${k}" height="${k}" rx="${.16 * u}" fill="#0c0d0f"/>`;
+      out += `<rect x="${cx - k / 2}" y="${cy - k / 2}" width="${k}" height="${k}" rx="${.16 * u}" fill="${fill}" stroke="${ring}" stroke-width="${lb?.to && !fall ? 2.5 : 1.2}"/>`;
+      if (lit) out += `<rect x="${cx - k * .3}" y="${cy + k * .36}" width="${k * .6}" height="${.045 * u}" rx="${.02 * u}" fill="${lit}"/>`;
+      if (lb) {
+        const t = lb.t, long = t.length > 2;
+        const fs = Math.min(long ? .25 * u : .4 * u, (k * .9) / (t.length * .56 + .2));
+        const ty = lb.h ? cy - .02 * u : cy + fs * .36;
+        out += `<text x="${cx}" y="${ty}" text-anchor="middle" font-size="${Math.max(fs, 9)}" font-weight="700" fill="#f2f1ee">${esc(t)}</text>`;
+        if (lb.h) out += `<text x="${cx}" y="${cy + .3 * u}" text-anchor="middle" font-size="${Math.max(.17 * u, 9)}" font-weight="600" fill="${lb.to ? ACC[lb.to] || '#b9bbc0' : '#b9bbc0'}">${esc(lb.h)}</text>`;
+      }
+      out += '</g>';
+    }
+  }
+  svg.innerHTML = out;
+  svg.setAttribute('aria-label', INFO[cur][0] + ' layer');
+  stage.style.setProperty('--acc', acc);
+}
+const tabs = document.getElementById('tabs'), now = document.getElementById('now'), reach = document.getElementById('reach');
+tabs.innerHTML = D.order.map(n => `<button type="button" id="tab-${n}" data-l="${n}" style="--c:${ACC[n]}"><i></i>${esc(INFO[n][0])}</button>`).join('');
+reach.innerHTML = D.order.map(n => `<li style="--c:${ACC[n]}"><i></i><div><button type="button" data-l="${n}">${esc(INFO[n][0])}</button><br><span style="color:var(--mute)">${esc(INFO[n][1])}</span></div></li>`).join('');
+function show(n){
+  if (!D.layers[n]) n = 'main';
+  cur = n;
+  for (const b of tabs.children) b.setAttribute('aria-pressed', b.dataset.l === n);
+  now.innerHTML = `<b>${esc(INFO[n][0])}</b><span>${esc(INFO[n][1])}</span>`;
+  draw();
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; if (location.hash !== '#' + b.dataset.l) location.hash = b.dataset.l; else show(b.dataset.l); });
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  const i = D.order.indexOf(cur), j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -9;
+  if (j >= 0 && j < D.order.length) location.hash = D.order[j];
+});
+const ro = new ResizeObserver(draw); ro.observe(fig);
+show(location.hash.slice(1) || 'main');
+}
+</script>
+</body></html>

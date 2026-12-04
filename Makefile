@@ -2,7 +2,7 @@
 # beside this repo (or wherever VOYAGER_KEYMAP says).
 VOYAGER_KEYMAP ?= $(CURDIR)/../voyager-keymap
 
-.PHONY: build flash wireless flash-wireless
+.PHONY: build flash wireless flash-wireless diagram
 
 # The wired Voyager.
 build:
@@ -17,3 +17,9 @@ wireless:
 
 flash-wireless:
 	$(MAKE) -C $(VOYAGER_KEYMAP) LAYOUT=$(CURDIR)/wireless.txt flash
+
+# The reference page: both boards' layers drawn as the Voyager, opened from tmp/.
+diagram:
+	mkdir -p tmp
+	python3 diagram/diagram.py layout.txt wireless.txt > tmp/diagram.html
+	open tmp/diagram.html

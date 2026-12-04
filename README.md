@@ -22,4 +22,5 @@ make                  # build the wired firmware
 make flash            # build and flash it with zapp
 make wireless         # build the wireless firmware
 make flash-wireless   # build and flash it
+make diagram          # draw every layer as a page and open it
 ```
