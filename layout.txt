@@ -16,6 +16,10 @@ setting RETRO_TAPPING
 #   Ctrl+E          hold s (left ctl),  tap e   (emacs: end of line)
 #   Opt+B Opt+F     hold k (right opt), tap b f (back and forward a word)
 #   Capitals        hold a or ; (shift), tap a letter on the other hand
+#   CAPS_WORD       tap the left pinky key below a: the next word in capitals
+#   Shift, Opt      the bottom-row keys by the thumbs, below b and n: shift
+#                   held by the left thumb rather than the pinky, opt beside
+#                   the arrows for word jumps
 
 # Colours: a short name for the lights grids, then QMK HSV (hue, saturation,
 # value, each 0-255) or a #hex. The comment is the name ZSA's Oryx gives it.
@@ -35,9 +39,9 @@ color violet     = 208 156 143   # Dull Violet #82378F
 layer main
   tab>numbers q       w     l     r      f             y          u      i     o     p       bspc
   esc         a+shift s+ctl d+opt t+cmd  g             h          j+cmd  k+opt e+ctl ;+shift '
-  shift       z       x     c     v      b             n          m      ,     .     /       enter
-  @mirror     ctl     opt   cmd   @lower _             _          @upper left  down  up      right
-                                  spc    tab>numbers   bspc>vim   enter
+  caps_word   z       x     c     v      b             n          m      ,     .     /       enter
+  @mirror     ctl     opt   cmd   @lower shift         opt        @upper left  down  up      right
+                                  spc    tab>numbers   enter      bspc>vim
 
 layer lower
   ~ ! @ # $ %   ^ &    * (    )    _
