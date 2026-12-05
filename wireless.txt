@@ -5,7 +5,7 @@
 include layout.txt
 
 keyboard wireless_voyager
-setting SERIAL_NUMBER "q6ENV/DzvR7K"
+setting SERIAL_NUMBER "q6ENV/rbq9E4"
 
 # Moving the trackball turns on the trackball layer, with the mouse buttons
 # under the left hand; it goes off 650ms after the last movement or key on
